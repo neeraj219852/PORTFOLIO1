@@ -1,50 +1,28 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Days Lived Calculator</title>
-    <link rel="stylesheet" href="style.css"> <!-- Your CSS file -->
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <div class="card1">
         <h2 class="title">Days Lived Calculator</h2>
 
-        <label>Enter your date of birth:</label><br><br>
+        <p class="subtitle">Enter your date of birth:</p>
 
         <input type="date" id="dob" class="input-field">
 
-        <button class="project-btn" onclick="calculateDays()">Calculate</button>
-
-        <button class="project-btn" onclick="goHome()">Back to Home</button>
+        <div class="project-buttons">
+            <button class="project-btn" onclick="calculateDays()">Calculate</button>
+            <button class="project-btn" onclick="goHome()">Back to Home</button>
+        </div>
 
         <div class="result" id="result"></div>
     </div>
 
-<script>
-function calculateDays() {
-    const dob = document.getElementById("dob").value;
-
-    if (!dob) {
-        document.getElementById("result").innerHTML = "Please select your date of birth.";
-        return;
-    }
-
-    const birthDate = new Date(dob);
-    const today = new Date();
-
-    const difference = today - birthDate;
-
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-
-    document.getElementById("result").innerHTML = 
-        "You have lived approximately <b>" + days + "</b> days.";
-}
-
-function goHome() {
-    window.location.href = "index.html"; // change if your home file name is different
-}
-</script>
-
+    <script src="script.js"></script>
 </body>
 </html>
